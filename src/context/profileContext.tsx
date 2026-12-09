@@ -21,6 +21,10 @@ interface Order {
   subtotal: number;
   customerName: string;
   deliveryType: string | null;
+  shippingBranchId: number | null;
+  shippingBranchCode: string | null;
+  shippingBranchName: string | null;
+  shippingBranchManual: boolean | null;
   shippingStreet: string | null;
   shippingStreetNumber: string | null;
   shippingFloor: string | null;
@@ -39,6 +43,10 @@ interface GroupedOrder {
   total: number;
   status: string;
   deliveryType: string | null;
+  shippingBranchId: number | null;
+  shippingBranchCode: string | null;
+  shippingBranchName: string | null;
+  shippingBranchManual: boolean | null;
   shippingStreet: string | null;
   shippingStreetNumber: string | null;
   shippingFloor: string | null;
@@ -121,6 +129,10 @@ export function ProfileContent() {
       total: items.reduce((sum, item) => sum + item.subtotal, 0),
       status: items[0].status,
       deliveryType: items[0].deliveryType ?? null,
+      shippingBranchId: items[0].shippingBranchId ?? null,
+      shippingBranchCode: items[0].shippingBranchCode ?? null,
+      shippingBranchName: items[0].shippingBranchName ?? null,
+      shippingBranchManual: items[0].shippingBranchManual ?? false,
       shippingStreet: items[0].shippingStreet ?? null,
       shippingStreetNumber: items[0].shippingStreetNumber ?? null,
       shippingFloor: items[0].shippingFloor ?? null,
@@ -412,6 +424,19 @@ export function ProfileContent() {
                                     ? 'Envío a sucursal de Andreani'
                                     : groupedOrder.deliveryType}
                                 </p>
+                                {groupedOrder.shippingBranchName && (
+                                  <p className="small_text font-semibold text-gray-700">
+                                    {groupedOrder.shippingBranchName}
+                                    {groupedOrder.shippingBranchCode
+                                      ? ` (${groupedOrder.shippingBranchCode})`
+                                      : ''}
+                                  </p>
+                                )}
+                                {groupedOrder.shippingBranchManual && (
+                                  <p className="small_text font-semibold text-amber-700">
+                                    La sucursal se ingresó manualmente y se verificará antes de despachar.
+                                  </p>
+                                )}
                                 {(groupedOrder.shippingStreet || groupedOrder.shippingStreetNumber) && (
                                   <p className="small_text text-gray-600">
                                     {[groupedOrder.shippingStreet, groupedOrder.shippingStreetNumber]
